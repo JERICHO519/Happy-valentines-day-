@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        /* Fused Updated CSS */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f9e3e3;
+            font-family: 'Arial', sans-serif;
+            flex-direction: column; /* Keeps items stacked vertically */
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        .header_text {
+            font-size: 3em;
+            color: #d32f2f;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            margin-bottom: 20px;
+        }
+
+        .yes-button {
+            font-size: 1.5em;
+            padding: 10px 20px;
+            margin-right: 10px;
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .no-button {
+            font-size: 1.5em;
+            padding: 10px 20px;
+            background-color: #f44336;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .gif_container img {
+            width: 100%; 
+            max-width: 500px; 
+            height: auto; 
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="header_text" id="question">Will you be my Valentine?</h1>
+        
+        <div class="buttons">
+            <button class="yes-button" id="yesBtn" onclick="handleYesClick()">Yes</button>
+            <button class="no-button" id="noBtn" onclick="handleNoClick()">No</button>
+        </div>
+
+        <div class="gif_container" id="gifContainer">
+            <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExbW5lenZyZHI5OXM2eW95b3pmMG40cWVrMDhtNjVuM3A4dGNxa2g2dSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/VM1fcpu2bKs1e2Kdbj/giphy.gif" alt="Cute Valentine GIF">
+        </div>
+    </div>
+
+    <script>
+        /* JavaScript Logic */
+        let yesSize = 1.5;
+
+        function handleNoClick() {
+            // Make the Yes button grow bigger
+            yesSize += 0.4;
+            const yesButton = document.getElementById('yesBtn');
+            yesButton.style.fontSize = yesSize + "em";
+            yesButton.style.padding = (yesSize * 8) + "px " + (yesSize * 15) + "px";
+            
+            // Fun response for the No button
+            const noButton = document.getElementById('noBtn');
+            noButton.innerHTML = "Are you sure?";
+        }
+
+        function handleYesClick() {
+            // Change the text and GIF on success
+            document.getElementById('question').innerHTML = "Yay! ❤️ See you then!";
+            document.getElementById('gifContainer').innerHTML = '<img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbWdtZzR4cXN6OHB6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6ZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/lTQF061vwXBGEY7GTI/giphy.gif" alt="Happy GIF">';
+            
+            // Hide the buttons
+            document.querySelector('.buttons').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
